@@ -1,0 +1,267 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--accent:#1a1a2e;--accent2:#e94560;--surface:var(--color-background-secondary);--card:var(--color-background-primary);--border:var(--color-border-tertiary)}
+body{font-family:var(--font-sans)}
+.wrap{padding:1.5rem 0;max-width:680px}
+.hero{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2rem;gap:1rem;flex-wrap:wrap}
+.hero-text h1{font-size:22px;font-weight:500;color:var(--color-text-primary);line-height:1.2}
+.hero-text p{font-size:14px;color:var(--color-text-secondary);margin-top:6px;max-width:340px;line-height:1.6}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:4px 10px;border-radius:20px;font-weight:500;margin:3px 2px}
+.badge-tech{background:var(--color-background-info);color:var(--color-text-info)}
+.badge-role{background:var(--color-background-success);color:var(--color-text-success)}
+.badge-warn{background:var(--color-background-warning);color:var(--color-text-warning)}
+.section-label{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:10px;margin-top:1.5rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:1rem}
+.card{background:var(--card);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.1rem}
+.card-icon{font-size:20px;color:var(--color-text-secondary);margin-bottom:8px}
+.card h3{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.card ul{list-style:none;font-size:13px;color:var(--color-text-secondary);display:flex;flex-direction:column;gap:4px}
+.card ul li::before{content:"→ ";color:var(--color-text-tertiary)}
+.stack-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:1rem}
+.stack-box{background:var(--surface);border-radius:var(--border-radius-md);padding:10px 12px;border:0.5px solid var(--color-border-tertiary)}
+.stack-box .layer{font-size:11px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.stack-box .tech{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.stack-box .sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.arch-flow{display:flex;align-items:center;gap:0;margin:10px 0 1rem;overflow-x:auto;flex-wrap:nowrap}
+.arch-node{background:var(--card);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 12px;font-size:13px;font-weight:500;color:var(--color-text-primary);white-space:nowrap;flex-shrink:0}
+.arch-node.highlight{background:var(--color-background-info);border-color:var(--color-border-info);color:var(--color-text-info)}
+.arch-arrow{font-size:14px;color:var(--color-text-tertiary);padding:0 6px;flex-shrink:0}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.role-card{background:var(--surface);border-radius:var(--border-radius-md);padding:12px;border:0.5px solid var(--color-border-tertiary)}
+.role-card h4{font-size:13px;font-weight:500;margin-bottom:6px;color:var(--color-text-primary);display:flex;align-items:center;gap:6px}
+.role-card ul{font-size:12px;color:var(--color-text-secondary);list-style:none;display:flex;flex-direction:column;gap:3px}
+.role-card ul li::before{content:"• "}
+.api-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:1rem}
+.api-table th{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-tertiary);padding:6px 10px;border-bottom:0.5px solid var(--color-border-tertiary);text-align:left}
+.api-table td{padding:7px 10px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary)}
+.api-table td:first-child{font-family:var(--font-mono);font-size:12px;color:var(--color-text-primary)}
+.method{display:inline-block;font-size:11px;font-weight:500;padding:2px 6px;border-radius:4px;margin-right:4px}
+.get{background:var(--color-background-success);color:var(--color-text-success)}
+.post{background:var(--color-background-info);color:var(--color-text-info)}
+.put{background:var(--color-background-warning);color:var(--color-text-warning)}
+.delete{background:var(--color-background-danger);color:var(--color-text-danger)}
+.milestone-row{display:flex;flex-direction:column;gap:8px;margin-bottom:1rem}
+.milestone{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--surface);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary)}
+.ms-num{font-size:12px;font-weight:500;color:var(--color-text-tertiary);min-width:22px;padding-top:1px}
+.ms-body h4{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.ms-body p{font-size:12px;color:var(--color-text-secondary);margin-top:2px;line-height:1.5}
+.ms-badge{margin-left:auto;font-size:11px;padding:2px 8px;border-radius:10px;white-space:nowrap;background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary)}
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:1.5rem 0}
+.cta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:0.5rem}
+.btn{font-size:13px;padding:7px 14px;border-radius:var(--border-radius-md);cursor:pointer;font-weight:500;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-primary)}
+.btn:hover{background:var(--color-background-secondary)}
+.btn-primary{background:var(--color-background-info);border-color:var(--color-border-info);color:var(--color-text-info)}
+.btn-primary:hover{opacity:.85}
+</style>
+
+<div class="wrap">
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Full-stack e-commerce project design overview with architecture, APIs, roles, and milestones</h2>
+
+  <div class="hero">
+    <div class="hero-text">
+      <h1>E-Commerce Full-Stack App</h1>
+      <p>A complete online store with product management, cart, checkout, role-based access, and order tracking — structured for real-world hands-on learning.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:2px;max-width:240px;justify-content:flex-end">
+      <span class="badge badge-tech"><i class="ti ti-brand-react" aria-hidden="true"></i>React</span>
+      <span class="badge badge-tech"><i class="ti ti-server" aria-hidden="true"></i>Node.js</span>
+      <span class="badge badge-tech"><i class="ti ti-database" aria-hidden="true"></i>PostgreSQL</span>
+      <span class="badge badge-role"><i class="ti ti-shield-check" aria-hidden="true"></i>Admin</span>
+      <span class="badge badge-role"><i class="ti ti-user" aria-hidden="true"></i>User</span>
+      <span class="badge badge-warn"><i class="ti ti-brand-stripe" aria-hidden="true"></i>Payments</span>
+    </div>
+  </div>
+
+  <div class="section-label">System Architecture</div>
+  <div class="arch-flow">
+    <div class="arch-node">Browser (React)</div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node highlight">REST API (Express)</div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node">Auth Middleware (JWT)</div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node">Services</div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node">PostgreSQL</div>
+  </div>
+
+  <div class="section-label">Tech Stack</div>
+  <div class="stack-row">
+    <div class="stack-box">
+      <div class="layer">Frontend</div>
+      <div class="tech">React + Vite</div>
+      <div class="sub">React Router, Zustand, Axios</div>
+    </div>
+    <div class="stack-box">
+      <div class="layer">Backend</div>
+      <div class="tech">Node.js + Express</div>
+      <div class="sub">JWT Auth, bcrypt, Joi validation</div>
+    </div>
+    <div class="stack-box">
+      <div class="layer">Database</div>
+      <div class="tech">PostgreSQL</div>
+      <div class="sub">Prisma ORM, migrations</div>
+    </div>
+    <div class="stack-box">
+      <div class="layer">DevOps</div>
+      <div class="tech">Docker + Compose</div>
+      <div class="sub">dotenv, ESLint, Prettier</div>
+    </div>
+  </div>
+
+  <div class="section-label">Core Modules</div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon"><i class="ti ti-layout-grid" aria-hidden="true"></i></div>
+      <h3>Product Catalog</h3>
+      <ul>
+        <li>Browse & search products</li>
+        <li>Filter by category / price</li>
+        <li>Product detail pages</li>
+        <li>Image gallery support</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ti ti-shopping-cart" aria-hidden="true"></i></div>
+      <h3>Cart & Checkout</h3>
+      <ul>
+        <li>Add / remove / update qty</li>
+        <li>Persistent cart (localStorage)</li>
+        <li>Checkout form + summary</li>
+        <li>Order confirmation</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ti ti-user-circle" aria-hidden="true"></i></div>
+      <h3>Auth & Users</h3>
+      <ul>
+        <li>Register / Login</li>
+        <li>JWT access + refresh tokens</li>
+        <li>Role-based route guards</li>
+        <li>Profile management</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ti ti-receipt" aria-hidden="true"></i></div>
+      <h3>Order Tracking</h3>
+      <ul>
+        <li>Order history for users</li>
+        <li>Status: pending → shipped</li>
+        <li>Admin order management</li>
+        <li>Email notifications (opt)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ti ti-dashboard" aria-hidden="true"></i></div>
+      <h3>Admin Dashboard</h3>
+      <ul>
+        <li>CRUD products & inventory</li>
+        <li>Manage all orders</li>
+        <li>User management</li>
+        <li>Sales analytics</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ti ti-database" aria-hidden="true"></i></div>
+      <h3>DB Schema</h3>
+      <ul>
+        <li>Users, Roles tables</li>
+        <li>Products, Categories</li>
+        <li>Orders, OrderItems</li>
+        <li>Cart (session or DB)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-label">Role-Based Access</div>
+  <div class="role-grid">
+    <div class="role-card">
+      <h4><i class="ti ti-user" style="font-size:16px" aria-hidden="true"></i> Customer (User)</h4>
+      <ul>
+        <li>Browse products</li>
+        <li>Manage own cart</li>
+        <li>Place & track orders</li>
+        <li>Edit own profile</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <h4><i class="ti ti-shield" style="font-size:16px" aria-hidden="true"></i> Admin</h4>
+      <ul>
+        <li>Add / edit / delete products</li>
+        <li>View & update all orders</li>
+        <li>Manage user accounts</li>
+        <li>View sales dashboard</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-label">Key API Endpoints</div>
+  <table class="api-table">
+    <thead><tr><th>Route</th><th>Method</th><th>Description</th><th>Access</th></tr></thead>
+    <tbody>
+      <tr><td>/api/auth/register</td><td><span class="method post">POST</span></td><td>Create account</td><td>Public</td></tr>
+      <tr><td>/api/auth/login</td><td><span class="method post">POST</span></td><td>Get JWT token</td><td>Public</td></tr>
+      <tr><td>/api/products</td><td><span class="method get">GET</span></td><td>List products</td><td>Public</td></tr>
+      <tr><td>/api/products/:id</td><td><span class="method put">PUT</span></td><td>Update product</td><td>Admin</td></tr>
+      <tr><td>/api/products</td><td><span class="method post">POST</span></td><td>Create product</td><td>Admin</td></tr>
+      <tr><td>/api/products/:id</td><td><span class="method delete">DEL</span></td><td>Delete product</td><td>Admin</td></tr>
+      <tr><td>/api/orders</td><td><span class="method post">POST</span></td><td>Place an order</td><td>User</td></tr>
+      <tr><td>/api/orders/me</td><td><span class="method get">GET</span></td><td>My order history</td><td>User</td></tr>
+      <tr><td>/api/orders</td><td><span class="method get">GET</span></td><td>All orders</td><td>Admin</td></tr>
+      <tr><td>/api/orders/:id/status</td><td><span class="method put">PUT</span></td><td>Update status</td><td>Admin</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-label">Build Milestones</div>
+  <div class="milestone-row">
+    <div class="milestone">
+      <div class="ms-num">01</div>
+      <div class="ms-body">
+        <h4>Project Setup & Auth</h4>
+        <p>Init repo, Docker Compose (API + DB), Prisma schema, register/login endpoints, JWT middleware, React routing with protected routes.</p>
+      </div>
+      <div class="ms-badge">Week 1</div>
+    </div>
+    <div class="milestone">
+      <div class="ms-num">02</div>
+      <div class="ms-body">
+        <h4>Product Catalog & Admin CRUD</h4>
+        <p>Product API endpoints, category model, image URL support, admin dashboard with create/edit/delete, product listing + detail pages on frontend.</p>
+      </div>
+      <div class="ms-badge">Week 2</div>
+    </div>
+    <div class="milestone">
+      <div class="ms-num">03</div>
+      <div class="ms-body">
+        <h4>Cart & Checkout Flow</h4>
+        <p>Zustand cart store, add/remove/update, checkout form, order creation API, order confirmation page, basic inventory decrement on order.</p>
+      </div>
+      <div class="ms-badge">Week 3</div>
+    </div>
+    <div class="milestone">
+      <div class="ms-num">04</div>
+      <div class="ms-body">
+        <h4>Order Tracking & Dashboard</h4>
+        <p>Order history page for users, admin order list with status updates, sales metrics (total orders, revenue), user management table.</p>
+      </div>
+      <div class="ms-badge">Week 4</div>
+    </div>
+    <div class="milestone">
+      <div class="ms-num">05</div>
+      <div class="ms-body">
+        <h4>Polish, Testing & Deploy</h4>
+        <p>Input validation (Joi), error handling middleware, unit tests (Jest + Supertest), deploy to Railway/Render + Vercel, environment config.</p>
+      </div>
+      <div class="ms-badge">Week 5</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="cta-row">
+    <button class="btn btn-primary" onclick="sendPrompt('Generate the full PostgreSQL/Prisma schema for this e-commerce app ↗')">Generate DB schema ↗</button>
+    <button class="btn" onclick="sendPrompt('Write the Express auth middleware with JWT for this e-commerce project ↗')">Auth middleware ↗</button>
+    <button class="btn" onclick="sendPrompt('Create a React product catalog component with filter and cart support ↗')">Product catalog UI ↗</button>
+    <button class="btn" onclick="sendPrompt('Set up Docker Compose for Node + PostgreSQL for this project ↗')">Docker setup ↗</button>
+  </div>
+</div>
